@@ -2,7 +2,7 @@ import { SearchInput } from './components/SearchInput'
 import { ItemList } from './components/ItemList'
 import { LoadingState } from './components/LoadingState'
 import { EmptyState } from './components/EmptyState'
-import { useSearch } from './hooks/useSearch'
+import { useSearchWithUrl as useSearch } from './hooks/Usesearchwithurl'
 
 export default function App() {
   const { query, setQuery, results, isLoading, error } = useSearch()
@@ -34,13 +34,17 @@ export default function App() {
           </div>
         )}
 
-        {/* TODO: Replace this placeholder with conditional rendering.
-            - Show <LoadingState /> when isLoading is true
-            - Show <ItemList items={results} /> when results exist and not loading
-            - Show <EmptyState query={query} /> when results are empty and not loading */}
-        <div className="text-gray-500 text-sm text-center py-16">
-          Implement useSearch to see results here.
-        </div>
+        {/* Conditional rendering:
+            - LoadingState while a search is in flight
+            - ItemList when results are available (and not loading)
+            - EmptyState when there are no results and we're not loading */}
+        {isLoading ? (
+          <LoadingState />
+        ) : results.length > 0 ? (
+          <ItemList items={results} query={query} />
+        ) : (
+          <EmptyState query={query} />
+        )}
       </div>
     </div>
   )
